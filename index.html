@@ -1,29 +1,466 @@
+<!-- textac.com.au, index
+     v2.0, 11 Dec 2026. Self-contained. Tokens from Textac Style Guide v1.0 (5 Dec 2026).
+     Site structure: index.html (home), help.html (what I can help with), about.html (about).
+     Supersedes home v1.3 (6 Dec 2026). Changes in v2.0 of the home page:
+       - Positioning is enterprise-grade business analysis by the block of hours, no multi-month commitment.
+       - Fixed-price outcome / hours pack / monthly hours cards replaced by one block model (24 hour minimum).
+       - No prices, no daily hour caps and no size or sector mentions on the site. Specifics are given on the call.
+       - Added daily summary, credit warnings and the pause rule, plus a plain list of how it works before booking.
+       - What I can help with moved to its own page. About now has its own page plus a short strip on the home page.
+       - Contact email uses consulting@brendan.pro until a textac.com.au address exists.
+     Search the file for "FILL" to find every item still needing your input. -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>dev.textac.co</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #0a0f1c;
-      color: #e2e8f0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-    }
-    .container { text-align: center; }
-    h1 { font-size: clamp(2rem, 5vw, 3.5rem); color: #c084fc; margin-bottom: 1rem; }
-    p { font-size: 1.1rem; color: #94a3b8; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Textac | Enterprise-grade business analysis, by the block of hours</title>
+<meta name="description" content="Enterprise-grade business analysis without the multi-month commitment. Bring in a senior analyst for a block of hours, remotely, from Brisbane. Cover leave, clear a backlog or move a project along." />
+<meta property="og:title" content="Textac | Enterprise-grade business analysis, by the block of hours" />
+<meta property="og:description" content="Enterprise-grade business analysis without the multi-month commitment. Bring in a senior analyst for a block of hours, remotely, from Brisbane. Cover leave, clear a backlog or move a project along." />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/png" sizes="256x256" href="https://res.cloudinary.com/textac/image/upload/v1762774746/Favicon_256px_sziwnc.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Textac",
+  "description": "Technology and process consulting, including fractional business analysis, by Brendan Sheppard.",
+  "founder": { "@type": "Person", "name": "Brendan Sheppard", "url": "https://brendansheppard.com" },
+  "legalName": "Bluestar Strategies Pty Ltd",
+  "areaServed": "Australia",
+  "address": { "@type": "PostalAddress", "addressLocality": "Brisbane", "addressRegion": "QLD", "addressCountry": "AU" }
+}
+</script>
+<style>
+  :root {
+    --textac-blue: #006bff;
+    --bright-blue: #00c4ff;
+    --pink: #f100ff;
+    --purple-1: #ce00ff;
+    --purple-2: #5b13ff;
+    --purple-3: #7336ff;
+    --ink: #0B1020;
+    --muted: #4A5568;
+    --tint: #F3F6FF;
+    --border: #D6DEF0;
+    --white: #FFFFFF;
+    --on-dark-muted: #A9B6D3;
+    --dark-surface: #151A2E;
+    --dark-border: #253053;
+    --radius: 6px;
+    --container: 1080px;
+    --font-display: 'Bruno Ace', 'Inter', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { font-size: 16px; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { margin: 0; font-family: var(--font-body); font-size: 1rem; line-height: 1.6; color: var(--ink); background: var(--white); }
+  img { max-width: 100%; }
+  a { color: var(--purple-2); text-decoration: underline; }
+  a:hover { color: var(--textac-blue); }
+  :focus-visible { outline: 3px solid var(--textac-blue); outline-offset: 2px; }
+  .dark :focus-visible { outline-color: var(--bright-blue); }
+
+  .container { max-width: var(--container); margin: 0 auto; padding: 0 1.25rem; }
+  .section { padding: 3.5rem 0; }
+  .section-tint { background: var(--tint); }
+  .dark { background: var(--ink); color: var(--white); }
+  .dark a { color: var(--bright-blue); }
+  .dark a:hover { color: var(--white); }
+  .stripe { height: 3px; background: linear-gradient(90deg, var(--bright-blue), var(--purple-1), var(--pink)); }
+
+  h1, h2, h3 { margin: 0; letter-spacing: -.01em; line-height: 1.2; }
+  h1 { font-weight: 800; font-size: clamp(2rem, 6vw, 3.1rem); margin-bottom: 1rem; }
+  h2 { font-weight: 800; font-size: clamp(1.5rem, 4vw, 2.1rem); margin-bottom: .75rem; }
+  h3 { font-weight: 700; font-size: 1.15rem; line-height: 1.3; margin-bottom: .5rem; }
+  p { margin: 0 0 1rem; }
+  .lead { max-width: 68ch; margin-bottom: 2rem; }
+  .muted { color: var(--muted); }
+  .dark .muted, .dark .lead { color: var(--on-dark-muted); }
+
+  .eyebrow { display: block; font-family: var(--font-display); font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: var(--purple-2); margin-bottom: .5rem; }
+  .dark .eyebrow { color: var(--bright-blue); }
+
+  .header { background: var(--ink); border-bottom: 1px solid var(--dark-border); }
+  .header .container { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 1rem; }
+  .logo { display: inline-flex; align-items: center; text-decoration: none; color: var(--white); }
+  .logo img { height: 32px; width: auto; display: block; }
+  .wordmark { font-family: var(--font-display); font-size: 1.3rem; letter-spacing: .06em; color: var(--white); }
+  .nav { display: flex; align-items: center; gap: .25rem; }
+  .nav a { color: var(--on-dark-muted); text-decoration: none; font-weight: 600; font-size: .9rem; padding: .6rem .8rem; border-radius: var(--radius); }
+  .nav a:hover, .nav a[aria-current="page"] { color: var(--white); }
+  @media (max-width: 760px) { .nav a.nav-link { display: none; } }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .8rem 1.25rem; font: inherit; font-weight: 700; font-size: 1rem; border: 2px solid transparent; border-radius: var(--radius); cursor: pointer; text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
+  .btn-primary { background: var(--textac-blue); border-color: var(--textac-blue); color: var(--white); }
+  .btn-primary:hover { background: var(--purple-2); border-color: var(--purple-2); color: var(--white); }
+  .btn-ghost { background: transparent; border-color: var(--purple-2); color: var(--purple-2); }
+  .btn-ghost:hover { background: var(--purple-2); color: var(--white); }
+  .dark .btn-primary { background: var(--bright-blue); border-color: var(--bright-blue); color: var(--ink); }
+  .dark .btn-primary:hover { background: var(--white); border-color: var(--white); color: var(--ink); }
+  .dark .btn-ghost { border-color: var(--on-dark-muted); color: var(--white); }
+  .dark .btn-ghost:hover { background: var(--white); border-color: var(--white); color: var(--ink); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+  .hero { padding: 3.5rem 0 4rem; }
+  .hero .container { display: grid; grid-template-columns: 1.3fr .7fr; gap: 24px; align-items: center; }
+  @media (max-width: 800px) { .hero .container { grid-template-columns: 1fr; } }
+  .hero p.sub { font-size: 1.08rem; max-width: 54ch; color: var(--on-dark-muted); margin-bottom: 1.5rem; }
+  .hero-note { font-size: .875rem; color: var(--on-dark-muted); margin-top: 1rem; margin-bottom: 0; }
+  .hero-stack { display: flex; justify-content: center; align-items: center; gap: 6px; height: 200px; }
+  @media (max-width: 600px) { .hero-stack { display: none; } }
+  .stack-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .sb { border-radius: 4px; width: 36px; }
+  .col-1 .sb { background: var(--bright-blue); }
+  .col-2 .sb { background: var(--textac-blue); }
+  .col-3 .sb { background: var(--purple-2); }
+  .col-4 .sb { background: var(--purple-1); }
+  .col-5 .sb { background: var(--pink); }
+  .page-hero { padding: 3rem 0 3.25rem; }
+  .page-hero p.sub { font-size: 1.08rem; max-width: 62ch; color: var(--on-dark-muted); margin-bottom: 0; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  @media (max-width: 900px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 800px) { .grid-3, .grid-2, .grid-4 { grid-template-columns: 1fr; } }
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+  .card h3 { margin-top: 0; }
+  .card p { font-size: .95rem; margin-bottom: .75rem; }
+  .card p:last-child { margin-bottom: 0; }
+  .card-top { border-top: 4px solid var(--textac-blue); }
+  .card-link { display: block; text-decoration: none; color: inherit; height: 100%; }
+  .card-link:hover h3 { color: var(--purple-2); }
+  ul.dots { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-direction: column; gap: .5rem; }
+  ul.dots li { position: relative; padding-left: 1.1rem; font-size: .95rem; }
+  ul.dots li::before { content: ''; position: absolute; left: 0; top: .55em; width: .5rem; height: .5rem; border-radius: 50%; background: var(--textac-blue); }
+  .dark ul.dots li::before { background: var(--bright-blue); }
+  .item-title { font-weight: 700; font-size: 1rem; line-height: 1.35; margin-bottom: .25rem; }
+  .item-body { font-size: .9rem; color: var(--muted); margin: 0; }
+  .num { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.15; color: var(--purple-2); margin-bottom: .4rem; }
+  .dark .num { color: var(--bright-blue); }
+  .callout { border-left: 4px solid var(--purple-2); background: var(--white); padding: 1rem 1.25rem; border-radius: 0 var(--radius) var(--radius) 0; max-width: 68ch; }
+  .dark .card { background: var(--dark-surface); border-color: var(--dark-border); }
+  .dark .item-body { color: var(--on-dark-muted); }
+  .also { font-size: .875rem; color: var(--muted); margin-top: .75rem; margin-bottom: 0; }
+  .also strong { color: var(--ink); }
+
+  .about { display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: start; }
+  @media (max-width: 700px) { .about { grid-template-columns: 1fr; } }
+  .photo { width: 200px; height: 200px; border-radius: 50%; background: var(--ink); color: var(--bright-blue); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 3rem; border: 4px solid var(--bright-blue); overflow: hidden; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo-sm { width: 120px; height: 120px; font-size: 2rem; border-width: 3px; }
+  .links { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; margin-top: 1rem; }
+
+  details { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: .75rem; }
+  summary { cursor: pointer; font-weight: 700; padding: 1rem 1.25rem; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; float: right; color: var(--purple-2); font-weight: 800; }
+  details[open] summary::after { content: '\2212'; }
+  details .answer { padding: 0 1.25rem 1rem; }
+  details .answer p:last-child { margin-bottom: 0; }
+
+  .contact-band .container { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.25rem; }
+  .contact-band p { max-width: 560px; margin: 0; font-size: 1.08rem; color: var(--on-dark-muted); }
+  .contact-band .btn-row { justify-content: center; }
+
+  footer { background: var(--ink); color: var(--on-dark-muted); padding: 2rem 0; text-align: center; border-top: 1px solid var(--dark-border); }
+  footer a { color: var(--on-dark-muted); text-decoration: none; }
+  footer a:hover { color: var(--white); text-decoration: underline; }
+  footer .logo { margin-bottom: .75rem; }
+  .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.25rem; margin-bottom: 1rem; font-size: .9rem; }
+  .legal { font-size: .8125rem; margin: 0 auto; max-width: 70ch; }
+  [hidden] { display: none !important; }
+
+  .photo { position: relative; }
+  .photo img { position: absolute; inset: 0; }
+  .strip { display: grid; grid-template-columns: 120px 1fr; gap: 24px; align-items: center; }
+  @media (max-width: 600px) { .strip { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
+<div class="stripe" aria-hidden="true"></div>
+<header class="header dark">
   <div class="container">
-    <h1>Hello, World.</h1>
-    <p>textac &mdash; coming soon</p>
+    <a href="index.html" class="logo" aria-label="Textac, home">
+      <img id="logo-header" src="https://res.cloudinary.com/textac/image/upload/v1762774746/Textac_Logo_-_Secondary_tevw3n.png" alt="Textac" height="32" />
+      <span class="wordmark" id="logo-fallback" hidden>TEXTAC</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-link" href="index.html#how">How it works</a>
+      <a class="nav-link" href="help.html">What I can help with</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="index.html#faq">FAQ</a>
+      <button type="button" class="btn btn-primary" data-book>Book 20 minutes</button>
+    </nav>
   </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero dark">
+    <div class="container">
+      <div>
+        <span class="eyebrow">Textac | Brisbane, working across Australia</span>
+        <h1>Enterprise-grade business analysis, without the multi-month commitment.</h1>
+        <p class="sub">
+          I'm Brendan Sheppard, a business analyst with almost a decade in some of Australia's largest enterprises. Bring me in remotely for a block of hours to cover leave, clear a backlog or move a project along.
+        </p>
+        <!-- FILL: confirm the experience claim ("almost a decade" per CV) and use the same wording everywhere. -->
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" data-book>Book a free 20 minutes</button>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <p class="hero-note">The person you meet is the person who does the work.</p>
+      </div>
+      <div class="hero-stack" aria-hidden="true">
+        <div class="stack-col col-1"><div class="sb" style="height:100px"></div><div class="sb" style="height:40px"></div></div>
+        <div class="stack-col col-2"><div class="sb" style="height:140px"></div><div class="sb" style="height:60px"></div><div class="sb" style="height:30px"></div></div>
+        <div class="stack-col col-3"><div class="sb" style="height:180px"></div><div class="sb" style="height:90px"></div></div>
+        <div class="stack-col col-4"><div class="sb" style="height:120px"></div><div class="sb" style="height:70px"></div><div class="sb" style="height:40px"></div></div>
+        <div class="stack-col col-5"><div class="sb" style="height:90px"></div><div class="sb" style="height:50px"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The gap -->
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">The gap</span>
+      <h2>You don't have to choose between nothing and a full-time hire</h2>
+      <p class="lead">
+        When work piles up, most teams get three choices: commit to a permanent hire or a long contract, bring in a consulting firm, or push the people you already have a little harder. Each one has a cost, and none of them is quick.
+      </p>
+      <div class="callout">
+        <p><strong>There is a smaller option.</strong> Bring in an experienced business analyst for a block of hours, with the scope and finish date agreed up front.</p>
+        <p style="margin-bottom:0">No recruitment. No multi-month contract. No graduate sent in after the pitch.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section section-tint" id="how">
+    <div class="container">
+      <span class="eyebrow">How it works</span>
+      <h2>A block of hours, delivered remotely</h2>
+      <p class="lead">
+        You buy a block of my hours, starting from 24, and we spend them on the work that matters most to you. Use the block back to back over a couple of weeks, or draw it down across a month. Pricing is shared on the intro call, once I understand what you need.
+      </p>
+      <div class="grid-3">
+        <div class="card card-top"><div class="num">01</div><h3>Talk it through</h3><p>A free 20 minute call. You tell me what you need, I ask questions, and I'll tell you honestly if I'm the right person.</p></div>
+        <div class="card card-top"><div class="num">02</div><h3>Agree the plan</h3><p>A short onboarding session, then a written scope with the hours, the work and the finish date.</p></div>
+        <div class="card card-top"><div class="num">03</div><h3>Get it done</h3><p>I work in your tools and send a short summary of what was done and the hours used. You hear from me as your hours run down.</p></div>
+      </div>
+
+      <div class="card" style="margin-top:24px">
+        <h3>Before you book</h3>
+        <ul class="dots">
+          <li>Remote, and mostly written. Video calls are kept short.</li>
+          <li>Billed in blocks of hours, with a 24 hour minimum.</li>
+          <li>Paced around my availability, so a block typically runs over two to three weeks, with the finish date agreed up front.</li>
+          <li>A short onboarding session at the start of each engagement.</li>
+          <li>Extra meeting time, such as a workshop, is arranged ahead of time.</li>
+          <li>Not offered: all-day availability, or standing in for a full-time role.</li>
+        </ul>
+        <p class="muted" style="margin-bottom:0">If any of that doesn't suit, better to know now. If it does, we'll get along well.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- When it helps -->
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">When it helps</span>
+      <h2>The moments a part-time analyst makes sense</h2>
+      <p class="lead">These come up in teams of every size, from a small business with no analyst to a department inside a large organisation.</p>
+      <div class="grid-4">
+        <div><div class="item-title">Someone's on leave</div><p class="item-body">I meet with them first and take over the workload that can run remotely, so they return to a handover, not a mountain of work.</p></div>
+        <div><div class="item-title">The team is stretched</div><p class="item-body">A project has just launched and people are overworked. Take some of the load off without a hire.</p></div>
+        <div><div class="item-title">Work keeps piling up</div><p class="item-body">Requirements, documentation, process maps and backlog nobody has time for.</p></div>
+        <div><div class="item-title">Between hires</div><p class="item-body">Keep the analysis moving while you recruit.</p></div>
+        <div><div class="item-title">Headcount is frozen</div><p class="item-body">A defined spend that doesn't need a new position.</p></div>
+        <div><div class="item-title">You want a trial</div><p class="item-body">Test the value of a business analyst before committing to anything bigger.</p></div>
+        <div><div class="item-title">Before you automate</div><p class="item-body">Map how the work really flows so automation and AI are pointed at the right things.</p></div>
+        <div><div class="item-title">You're not sure what you need</div><p class="item-body">Many people have never hired an analyst. A short conversation will sort it out.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What I can help with -->
+  <section class="section dark">
+    <div class="container">
+      <span class="eyebrow">What I can help with</span>
+      <h2>What your hours can be spent on</h2>
+      <p class="lead">These are examples, not packages. My title is business analyst, but the work crosses into product, service management and delivery.</p>
+      <!-- FILL: confirm this list of five is the right set to lead with. The full list sits on help.html. -->
+      <div class="grid-3">
+        <div class="card"><a class="card-link" href="help.html#process-mapping"><h3>Process mapping</h3><p class="item-body">How work really moves between systems, teams and people, and where it slows down.</p></a></div>
+        <div class="card"><a class="card-link" href="help.html#requirements"><h3>Requirements and user stories</h3><p class="item-body">Clear, testable stories that a delivery team can build from.</p></a></div>
+        <div class="card"><a class="card-link" href="help.html#jsm"><h3>Jira Service Management and help desk</h3><p class="item-body">Request types, workflows, forms and automation rules that suit how your team works.</p></a></div>
+        <div class="card"><a class="card-link" href="help.html#knowledge"><h3>Knowledge bases</h3><p class="item-body">Articles people can find and follow, so fewer issues need a person.</p></a></div>
+        <div class="card"><a class="card-link" href="help.html#uat"><h3>Testing and UAT</h3><p class="item-body">Test cases and acceptance checks built from the work, so a release gets over the line.</p></a></div>
+        <div class="card"><a class="card-link" href="help.html"><h3>And more</h3><p class="item-body">Ticket and data analysis, documentation, preparing for automation and AI, and cover for leave or overflow.</p></a></div>
+      </div>
+      <div class="btn-row" style="margin-top:2rem">
+        <a class="btn btn-ghost" href="help.html">See everything I can help with</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who you'll work with -->
+  <section class="section section-tint">
+    <div class="container">
+      <div class="strip">
+        <!-- FILL: confirm the headshot. The hosted image falls back to initials if it does not load. -->
+        <div class="photo photo-sm" role="img" aria-label="Brendan Sheppard"><span>BS</span><img src="https://res.cloudinary.com/textac/image/upload/v1761572854/Headshot_white_tn3o7u.png" alt="" onerror="this.remove()" /></div>
+        <div>
+          <span class="eyebrow">Who you'll work with</span>
+          <h2 style="font-size:1.5rem">Textac is me, Brendan Sheppard.</h2>
+          <p>You deal with me directly, from the first call to the final handover. Based in Brisbane, working with clients across Australia.</p>
+          <a class="btn btn-ghost" href="about.html">More about me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <span class="eyebrow">Questions</span>
+      <h2>Frequently asked</h2>
+      <p class="lead">Different people use different names for this work. Here's how they fit together.</p>
+
+      <details>
+        <summary>What is a fractional business analyst?</summary>
+        <div class="answer"><p>A senior analyst you engage for part of their time, by the block of hours, instead of hiring full time. You get the experience without the recruitment, the salary or the long-term commitment.</p></div>
+      </details>
+      <details>
+        <summary>Business analyst, process analyst or IT consultant: which do I need?</summary>
+        <div class="answer"><p>They overlap. A business analyst works out what the business needs and how work should flow. A process analyst or process improvement consultant focuses on how work moves and where it wastes time. A technology or business technology consultant connects that to systems and tools. My work covers all of these, so if you're not sure which you need, a free 20 minute chat will sort it out.</p></div>
+      </details>
+      <details>
+        <summary>How does a block of hours work?</summary>
+        <div class="answer"><p>You buy a block of hours, with a minimum of 24. We agree what the hours will cover and when we expect to finish. You can use them back to back over a couple of weeks, or draw them down over a month. When the hours are used, we talk about whether to continue.</p></div>
+      </details>
+      <details>
+        <summary>Why a 24 hour minimum?</summary>
+        <div class="answer"><p>Short jobs spend most of their time on setup. Twenty-four hours is enough to get through onboarding and deliver something real, and it keeps the engagement simple on both sides.</p></div>
+      </details>
+      <details>
+        <summary>How will I know where the hours are going?</summary>
+        <div class="answer"><p>You get a short summary of what was done and the hours used. You'll also hear from me when your block is about half and three quarters used. Once the hours are used up, work pauses until more are purchased. That is agreed up front, so it's never a surprise.</p></div>
+      </details>
+      <details>
+        <summary>Can you cover someone's leave?</summary>
+        <div class="answer"><p>Yes, for the analysis work that can run independently, such as requirements, process maps, user stories, backlog and documentation, delivered in your Jira, Confluence or other tools. We agree beforehand what I own and what pauses, and the person returns to a written handover. I don't stand in for someone's full daily role or take on their full meeting load.</p></div>
+      </details>
+      <details>
+        <summary>Will you attend our meetings or daily stand-up?</summary>
+        <div class="answer"><p>Video time is kept short, because I'm built for work that can be done independently and delivered in writing. A brief regular check-in can work if the timing suits us both. Workshops or longer sessions are arranged ahead of time. We settle the details on the intro call.</p></div>
+      </details>
+      <details>
+        <summary>Are you an IT support provider?</summary>
+        <div class="answer"><p>No. I don't fix devices, run networks or provide help desk support. I help you understand and improve how your processes and systems work together.</p></div>
+      </details>
+      <details>
+        <summary>Which tools do you work in?</summary>
+        <div class="answer"><p>Mostly yours, such as Jira, Confluence, Microsoft Teams and your shared folders. I work in your accounts with the access you grant, and I don't copy your data into my own systems.</p></div>
+      </details>
+      <details>
+        <summary>Can you work on site?</summary>
+        <!-- FILL: confirm whether you offer occasional in-person sessions. -->
+        <div class="answer"><p>Remote is the default. Occasional sessions in Brisbane can be arranged for a workshop, scoped and priced in advance.</p></div>
+      </details>
+      <details>
+        <summary>How quickly can you start?</summary>
+        <!-- FILL: confirm typical start time. -->
+        <div class="answer"><p>Usually within one to two weeks, depending on my current workload. If I can't meet the date you need, I'll say so up front.</p></div>
+      </details>
+      <details>
+        <summary>Do you record calls?</summary>
+        <div class="answer"><p>Calls are transcribed (audio only) so I can produce accurate notes. It's explained when you book, and again at the start of each call.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section contact-band dark">
+    <div class="container">
+      <span class="eyebrow">What next</span>
+      <h2>Not sure if this fits your situation?</h2>
+      <p>Book 20 minutes and we'll work it out together. No pitch, no pressure, just a conversation about what you need and whether I'm the right person to help.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" data-book>Book a free 20 minutes</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <a href="index.html" class="logo" aria-label="Textac, home">
+      <img src="https://res.cloudinary.com/textac/image/upload/v1762774746/Textac_Logo_-_Secondary_tevw3n.png" alt="Textac" height="28" style="height:28px" id="logo-footer" />
+      <span class="wordmark" id="logo-footer-fallback" hidden>TEXTAC</span>
+    </a>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="help.html">What I can help with</a>
+      <a href="about.html">About</a>
+      <a href="#" id="footer-email">Email</a>
+      <a href="https://brendansheppard.com">brendansheppard.com</a>
+      <a href="#" id="footer-linkedin" hidden>LinkedIn</a>
+      <a href="#" id="footer-privacy" hidden>Privacy policy</a>
+      <a href="#" id="footer-terms" hidden>Terms</a>
+    </div>
+    <p class="legal">&copy; 2026 Bluestar Strategies Pty Ltd trading as Textac. ABN 39 662 710 303. Brisbane, Queensland, Australia.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // FILL: set these when you have them. Empty values hide the matching link or fall back to email.
+  var BOOKING_URL  = "";  // Cal.com booking page for the free 20 minute call
+  var LINKEDIN_URL = "";  // your LinkedIn profile
+  var PRIVACY_URL  = "";  // published privacy policy
+  var TERMS_URL    = "";  // session or engagement terms
+
+  // FILL: swap for an address on textac.com.au once the alias domain is set up in Google Workspace.
+  var email = ['consulting', String.fromCharCode(64), 'brendan', '.', 'pro'].join('');
+  var mailto = 'mailto:' + email + '?subject=' + encodeURIComponent('Textac enquiry');
+
+  function setLink(id, url) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (url) { el.href = url; el.hidden = false; } else { el.hidden = true; }
+  }
+  setLink('linkedin-link', LINKEDIN_URL);
+  setLink('footer-linkedin', LINKEDIN_URL);
+  setLink('footer-privacy', PRIVACY_URL);
+  setLink('footer-terms', TERMS_URL);
+
+  var footerEmail = document.getElementById('footer-email');
+  if (footerEmail) { footerEmail.href = mailto; footerEmail.textContent = email; }
+
+  var buttons = document.querySelectorAll('[data-book]');
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener('click', function () {
+      window.location.href = BOOKING_URL ? BOOKING_URL : mailto;
+    });
+  }
+
+  function fallback(imgId, textId) {
+    var img = document.getElementById(imgId), txt = document.getElementById(textId);
+    if (!img || !txt) return;
+    img.addEventListener('error', function () { img.hidden = true; txt.hidden = false; });
+  }
+  fallback('logo-header', 'logo-fallback');
+  fallback('logo-footer', 'logo-footer-fallback');
+})();
+</script>
 </body>
 </html>
